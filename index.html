@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TON Mining Platform</title>
+    <style>
+        body { background-color: #000; color: gold; text-align: center; font-family: sans-serif; }
+        .balance-card { background: #1a1a1a; padding: 20px; border-radius: 15px; margin: 20px; border: 1px solid #333; }
+        .mine-btn { width: 200px; height: 200px; border-radius: 50%; border: none; background: radial-gradient(circle, #ffd700, #b8860b); color: #000; font-weight: bold; font-size: 24px; cursor: pointer; box-shadow: 0 0 20px gold; margin-top: 30px; }
+        .mine-btn:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+    <h1>💎 TON GOLD MINER 💎</h1>
+    <div class="balance-card">
+        <h3>Current Balance</h3>
+        <p id="balance" style="font-size: 32px;">0.0000</p>
+    </div>
+    <button class="mine-btn" onclick="startMining()">TAP TO MINE</button>
+    <script>
+        let balance = 0;
+        function startMining() {
+            balance += 0.0001;
+            document.getElementById('balance').innerText = balance.toFixed(4);
+        }
+    </script>
+</body>
+</html>
