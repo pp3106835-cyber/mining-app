@@ -3,27 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TON Mining Platform</title>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    
+    <title>GenOS | Cybernetic Production Engine</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
     <style>
-        body { background-color: #000; color: gold; text-align: center; font-family: sans-serif; }
-        .balance-card { background: #1a1a1a; padding: 20px; border-radius: 15px; margin: 20px; border: 1px solid #333; }
-        .mine-btn { width: 200px; height: 200px; border-radius: 50%; border: none; background: radial-gradient(circle, #ffd700, #b8860b); color: #000; font-weight: bold; font-size: 24px; cursor: pointer; box-shadow: 0 0 20px gold; margin-top: 30px; }
-        .mine-btn:active { transform: scale(0.95); }
+        @keyframes pulse-ring {
+            0% { transform: scale(.33); }
+            80%, 100% { opacity: 0; }
+        }
+        .security-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        .status-dot {
+            position: relative;
+        }
+        .status-dot:before {
+            content: '';
+            position: absolute;
+            display: block;
+            width: 300%;
+            height: 300%;
+            box-sizing: border-box;
+            margin-left: -100%;
+            margin-top: -100%;
+            border-radius: 45px;
+            background-color: #3b82f6;
+            animation: pulse-ring 1.25s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
     </style>
 </head>
-<body>
-    <h1>💎 TON GOLD MINER 💎</h1>
-    <div class="balance-card">
-        <h3>Current Balance</h3>
-        <p id="balance" style="font-size: 32px;">0.0000</p>
-    </div>
-    <button class="mine-btn" onclick="startMining()">TAP TO MINE</button>
+<body class="bg-[#020617] text-slate-100 font-sans antialiased overflow-hidden">
+
+    <main class="relative min-h-screen flex items-center justify-center p-4">
+        
+        <div class="absolute inset-0 z-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
+
+        <section class="relative z-10 w-full max-w-2xl bg-[#0f172a]/90 backdrop-blur-2xl border border-slate-700/50 p-8 md:p-12 rounded-[2rem] shadow-2xl">
+            
+            <header class="flex justify-between items-center mb-12">
+                <div>
+                    <h1 class="text-5xl font-extrabold tracking-tighter text-white bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-500">
+                        GenOS v2
+                    </h1>
+                    <p class="text-slate-500 text-sm mt-1 font-mono uppercase tracking-[0.2em]">Autonomous Product Factory</p>
+                </div>
+                <div class="flex space-x-2">
+                    <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                    <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
+                    <span class="w-3 h-3 bg-green-500 rounded-full"></span>
+                </div>
+            </header>
+
+            <div class="space-y-6">
+                <div class="relative group">
+                    <textarea id="secureInput" 
+                        class="w-full h-56 bg-[#1e293b]/50 border border-slate-600 rounded-2xl p-6 text-slate-100 placeholder:text-slate-500 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-all duration-300 resize-none security-glow shadow-inner"
+                        placeholder="Define system requirements..."></textarea>
+                </div>
+                
+                <button id="execBtn" onclick="initiateSecureSequence()" 
+                    class="w-full bg-blue-600 hover:bg-blue-500 text-white text-lg font-bold py-5 rounded-2xl transition-all duration-300 transform active:scale-[0.97] flex items-center justify-center gap-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    EXECUTE SECURE PRODUCTION
+                </button>
+            </div>
+
+            <div id="statusBox" class="hidden mt-10 p-6 bg-blue-900/20 border border-blue-500/30 rounded-2xl">
+                <div class="flex items-center space-x-4">
+                    <div class="status-dot w-2.5 h-2.5 bg-blue-500 rounded-full"></div>
+                    <span id="progressLabel" class="text-blue-400 font-mono text-sm tracking-widest italic">LOADING CORE...</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <script>
-        let balance = 0;
-        function startMining() {
-            balance += 0.0001;
-            document.getElementById('balance').innerText = balance.toFixed(4);
-        }
-    </script>
-</body>
-</html>
+        /**
